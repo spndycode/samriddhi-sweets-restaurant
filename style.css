@@ -1,0 +1,25 @@
+/* Custom Typography & Theme Styles for Samriddhi Sweets & Restaurant */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Category Filter Buttons */
+.cat-btn {
+  background-color: #FFF5E4;
+  color: #6B141A;
+  border: 1px solid #FCD34D;
+}
+
+.cat-btn:hover {
+  background-color: #FDE68A;
+}
+
+.cat-btn.active-cat {
+  background-color: #6B141A;
+  color: #FFFFFF;
+  border-color: #6B141A;
+}

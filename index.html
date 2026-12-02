@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samriddhi Sweets & Restaurant | Pure Veg Mithai, Dining & Festive Boxes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#FFFDF9] text-[#2C1810] antialiased">
+
+  <!-- Announcement Bar -->
+  <div class="bg-[#6B141A] text-[#FFF8EC] text-xs sm:text-sm py-2 px-4 text-center font-medium">
+    ✨ Pure Desi Ghee Mithai &amp; Authentic Veg Dining • Free Local Delivery on Orders Above ₹699 • Call / WhatsApp: <a href="tel:+919430797575" class="underline font-semibold">+91-9430797575</a>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-[#FFFDF9]/95 backdrop-blur border-b border-amber-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand & Custom SVG Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="bg-white border border-amber-200 rounded-xl px-2.5 py-1.5 shadow-sm flex items-center">
+          <svg width="110" height="42" viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg" aria-label="Samriddhi Logo">
+            <!-- Golden U Tilak -->
+            <path d="M105 8 H122 V36 C122 41 138 41 138 36 V8 H155 V40 C155 51 140 53 130 60 C120 53 105 51 105 40 Z" fill="#F29E26"/>
+            <!-- Crimson Central Tilak -->
+            <path d="M130 5 L134.5 41 C134.5 45 125.5 45 125.5 41 Z" fill="#C4161C"/>
+            <!-- Saffron Dots -->
+            <circle cx="130" cy="68" r="4.5" fill="#F29E26"/>
+            <circle cx="234" cy="68" r="4.5" fill="#F29E26"/>
+            <!-- Wordmark -->
+            <text x="130" y="96" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="34" fill="#C4161C" letter-spacing="0.5">Samriddhi</text>
+          </svg>
+        </div>
+        <div class="hidden sm:block">
+          <span class="block font-serif text-lg font-bold text-[#6B141A] leading-tight">Samriddhi</span>
+          <span class="block text-xs font-semibold tracking-wider uppercase text-amber-700">Sweets &amp; Restaurant</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-[#4A2511]">
+        <a href="#menu" onclick="setCategoryFilter('mithai')" class="hover:text-[#C4161C] transition">Signature Sweets</a>
+        <a href="#menu" onclick="setCategoryFilter('all')" class="hover:text-[#C4161C] transition">Restaurant Menu</a>
+        <a href="#gift-boxes" class="hover:text-[#C4161C] transition">Festive Gift Boxes</a>
+        <a href="#about" class="hover:text-[#C4161C] transition">About Us</a>
+        <a href="#contact" class="hover:text-[#C4161C] transition">Order / Visit Us</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleCart()" class="relative inline-flex items-center gap-2 bg-[#6B141A] hover:bg-[#871B22] text-white text-sm font-semibold px-4 py-2.5 rounded-full shadow-sm transition">
+          <span>🛒 Cart</span>
+          <span id="cart-badge" class="bg-[#F29E26] text-[#2C1810] text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg border border-amber-300 text-[#6B141A]" aria-label="Open menu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-nav" class="hidden lg:hidden bg-[#FFF8EC] border-t border-amber-200 px-6 py-4 space-y-3 text-sm font-semibold">
+      <a href="#menu" onclick="setCategoryFilter('mithai'); toggleMobileMenu()" class="block py-1 text-[#4A2511]">Signature Sweets (Mithai)</a>
+      <a href="#menu" onclick="setCategoryFilter('all'); toggleMobileMenu()" class="block py-1 text-[#4A2511]">Restaurant Menu</a>
+      <a href="#gift-boxes" onclick="toggleMobileMenu()" class="block py-1 text-[#4A2511]">Festive Gift Boxes</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-1 text-[#4A2511]">About Us</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-1 text-[#4A2511]">Order / Visit Us</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-[#FFF5E4] via-[#FFFDF9] to-[#FDEBD0] py-16 sm:py-24 border-b border-amber-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 bg-green-100 text-green-800 border border-green-300 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+          <span class="w-2.5 h-2.5 rounded-full bg-green-600 inline-block"></span> 100% Pure Vegetarian Kitchen • Harmu Road, Ranchi
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-[#6B141A] leading-tight">
+          Samriddhi Sweets &amp; Restaurant
+        </h1>
+        <p class="text-base sm:text-lg text-[#5C3A28] max-w-2xl leading-relaxed">
+          From melt-in-the-mouth pure desi ghee mithai and handcrafted cookies to royal North Indian thalis and crispy street-style chaats—celebrate every craving and occasion with Ranchi’s trusted family kitchen.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#menu" class="bg-[#C4161C] hover:bg-[#A31116] text-white font-semibold px-7 py-3.5 rounded-full shadow-md transition">
+            Explore Full Menu
+          </a>
+          <a href="#gift-boxes" class="bg-white hover:bg-amber-50 text-[#6B141A] border-2 border-[#F29E26] font-semibold px-7 py-3.5 rounded-full transition">
+            Build Custom Gift Box
+          </a>
+        </div>
+      </div>
+
+      <!-- Highlight Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-200 relative">
+          <span class="absolute -top-3 right-6 bg-[#F29E26] text-[#2C1810] text-xs font-bold px-3.5 py-1 rounded-full shadow">
+            ★ Bestseller Combo
+          </span>
+          <h2 class="font-serif text-2xl font-bold text-[#6B141A] mb-2">Today’s Festive &amp; Dining Favorites</h2>
+          <p class="text-sm text-[#6E4A36] mb-5">Freshly prepared every morning in pure cow ghee.</p>
+          <ul class="space-y-3.5 text-sm">
+            <li class="flex justify-between items-center border-b border-amber-100 pb-2.5">
+              <div>
+                <p class="font-bold text-[#2C1810]">Kaju Katli (500g)</p>
+                <p class="text-xs text-amber-800">Premium cashew fudge with silver varq</p>
+              </div>
+              <span class="font-bold text-[#6B141A]">₹480</span>
+            </li>
+            <li class="flex justify-between items-center border-b border-amber-100 pb-2.5">
+              <div>
+                <p class="font-bold text-[#2C1810]">Samriddhi Maharaja Thali</p>
+                <p class="text-xs text-amber-800">2 Paneer gravies, Dal Makhani, Pulao, Naan, Sweet</p>
+              </div>
+              <span class="font-bold text-[#6B141A]">₹320</span>
+            </li>
+            <li class="flex justify-between items-center">
+              <div>
+                <p class="font-bold text-[#2C1810]">Saffron Rasmalai (4 Pcs)</p>
+                <p class="text-xs text-amber-800">Chilled kesar-pista cottage cheese patties</p>
+              </div>
+              <span class="font-bold text-[#6B141A]">₹180</span>
+            </li>
+          </ul>
+          <a href="#menu" class="mt-6 block text-center w-full bg-[#FFF5E4] hover:bg-amber-100 text-[#6B141A] font-bold py-3 rounded-xl transition">
+            Order Now →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section id="menu" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-[#C4161C]">Freshly Crafted Daily</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#6B141A] mt-1">Our Signature Menu</h2>
+      </div>
+
+      <!-- Search Box -->
+      <div class="w-full md:w-80">
+        <input type="text" id="menu-search" oninput="renderMenu()" placeholder="Search sweets, paneer, chaat, cookies..."
+          class="w-full px-4 py-2.5 rounded-full border border-amber-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#F29E26]" />
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="flex flex-wrap gap-2.5 mb-8" id="category-tabs">
+      <button onclick="setCategoryFilter('all')" data-cat="all" class="cat-btn active-cat px-5 py-2 rounded-full text-sm font-semibold transition">All Items</button>
+      <button onclick="setCategoryFilter('mithai')" data-cat="mithai" class="cat-btn px-5 py-2 rounded-full text-sm font-semibold transition">Signature Mithai</button>
+      <button onclick="setCategoryFilter('cookies')" data-cat="cookies" class="cat-btn px-5 py-2 rounded-full text-sm font-semibold transition">Artisan Cookies</button>
+      <button onclick="setCategoryFilter('chaat')" data-cat="chaat" class="cat-btn px-5 py-2 rounded-full text-sm font-semibold transition">Savory Snacks &amp; Chaat</button>
+      <button onclick="setCategoryFilter('mains')" data-cat="mains" class="cat-btn px-5 py-2 rounded-full text-sm font-semibold transition">Main Course &amp; Thalis</button>
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Festive Gift Boxes & Custom Box Builder -->
+  <section id="gift-boxes" class="py-16 sm:py-20 bg-[#FFF5E4] border-y border-amber-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#C4161C]">Weddings • Festivals • Corporate Gifting</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#6B141A] mt-1">Festive Mithai Gift Boxes</h2>
+        <p class="text-sm sm:text-base text-[#5C3A28] mt-2">Choose from our curated festive assortments or build your own custom 1kg box.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6 mb-12">
+        <div class="bg-white rounded-2xl p-6 border border-amber-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full">500g Assorted Box</span>
+            <h3 class="font-serif text-xl font-bold text-[#6B141A] mt-3">Shagun Classic Box</h3>
+            <p class="text-sm text-[#6E4A36] mt-2">Includes Kaju Katli, Motichoor Ladoo, Milk Cake, and Besan Ladoo in a festive gold-embossed box.</p>
+          </div>
+          <div class="mt-6 flex items-center justify-between pt-4 border-t border-amber-100">
+            <span class="text-xl font-bold text-[#2C1810]">₹520</span>
+            <button onclick="addToCart('gift-500', 'Shagun Classic Gift Box (500g)', 520)" class="bg-[#6B141A] hover:bg-[#871B22] text-white text-sm font-semibold px-4 py-2 rounded-full transition">+ Add Box</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border-2 border-[#F29E26] shadow-md flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold bg-[#F29E26] text-[#2C1810] px-3 py-1 rounded-full">1kg Most Popular</span>
+            <h3 class="font-serif text-xl font-bold text-[#6B141A] mt-3">Samriddhi Utsav Box</h3>
+            <p class="text-sm text-[#6E4A36] mt-2">4-line luxury gift box with Kaju Roll, Pista Barfi, Motichoor Ladoo, and Roasted Dry Fruit Mithai.</p>
+          </div>
+          <div class="mt-6 flex items-center justify-between pt-4 border-t border-amber-100">
+            <span class="text-xl font-bold text-[#2C1810]">₹980</span>
+            <button onclick="addToCart('gift-1kg', 'Samriddhi Utsav Gift Box (1kg)', 980)" class="bg-[#C4161C] hover:bg-[#A31116] text-white text-sm font-semibold px-4 py-2 rounded-full transition">+ Add Box</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-amber-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full">Royal Trunk</span>
+            <h3 class="font-serif text-xl font-bold text-[#6B141A] mt-3">Royal Dry Fruit &amp; Mithai Trunk</h3>
+            <p class="text-sm text-[#6E4A36] mt-2">Jars of spiced cashews &amp; almonds paired with 750g signature Kaju &amp; Pista sweets for weddings.</p>
+          </div>
+          <div class="mt-6 flex items-center justify-between pt-4 border-t border-amber-100">
+            <span class="text-xl font-bold text-[#2C1810]">₹1,650</span>
+            <button onclick="addToCart('gift-royal', 'Royal Dry Fruit & Mithai Trunk', 1650)" class="bg-[#6B141A] hover:bg-[#871B22] text-white text-sm font-semibold px-4 py-2 rounded-full transition">+ Add Box</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom 1kg Box Builder -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-amber-300 shadow-md">
+        <h3 class="font-serif text-2xl font-bold text-[#6B141A]">Build Your Custom 1kg Mithai Box (₹950)</h3>
+        <p class="text-sm text-[#6E4A36] mt-1 mb-5">Select any 4 sweet varieties (250g each) and add an optional gift message.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5" id="custom-box-options">
+          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-amber-200 cursor-pointer hover:bg-amber-50">
+            <input type="checkbox" value="Kaju Katli" class="custom-sweet-cb accent-[#C4161C]" checked> <span class="text-sm font-medium">Kaju Katli</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-amber-200 cursor-pointer hover:bg-amber-50">
+            <input type="checkbox" value="Motichoor Ladoo" class="custom-sweet-cb accent-[#C4161C]" checked> <span class="text-sm font-medium">Motichoor Ladoo</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-amber-200 cursor-pointer hover:bg-amber-50">
+            <input type="checkbox" value="Milk Cake" class="custom-sweet-cb accent-[#C4161C]" checked> <span class="text-sm font-medium">Milk Cake</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-amber-200 cursor-pointer hover:bg-amber-50">
+            <input type="checkbox" value="Mysur Pak" class="custom-sweet-cb accent-[#C4161C]" checked> <span class="text-sm font-medium">Mysur Pak</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-amber-200 cursor-pointer hover:bg-amber-50">
+            <input type="checkbox" value="Pista Roll" class="custom-sweet-cb accent-[#C4161C]"> <span class="text-sm font-medium">Pista Roll</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-amber-200 cursor-pointer hover:bg-amber-50">
+            <input type="checkbox" value="Besan Ladoo" class="custom-sweet-cb accent-[#C4161C]"> <span class="text-sm font-medium">Besan Ladoo</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-amber-200 cursor-pointer hover:bg-amber-50">
+            <input type="checkbox" value="Sugar-Free Anjeer Barfi" class="custom-sweet-cb accent-[#C4161C]"> <span class="text-sm font-medium">Sugar-Free Anjeer</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-amber-200 cursor-pointer hover:bg-amber-50">
+            <input type="checkbox" value="Dry Fruit Cookies" class="custom-sweet-cb accent-[#C4161C]"> <span class="text-sm font-medium">Dry Fruit Cookies</span>
+          </label>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <input type="text" id="gift-note" placeholder="Optional gift tag message (e.g., Warm Wishes from Sharma Family)"
+            class="flex-1 px-4 py-2.5 rounded-xl border border-amber-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F29E26]" />
+          <button onclick="addCustomBoxToCart()" class="bg-[#C4161C] hover:bg-[#A31116] text-white font-semibold px-6 py-2.5 rounded-xl transition">
+            Add Custom Box to Cart (₹950)
+          </button>
+        </div>
+        <p id="custom-box-msg" class="text-xs font-semibold text-[#C4161C] mt-2 hidden"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#C4161C]">Our Heritage &amp; Purity</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#6B141A]">Crafted with Pure Ghee, Served with Warmth</h2>
+        <p class="text-[#5C3A28] leading-relaxed">
+          At <strong>Samriddhi Sweets &amp; Restaurant</strong>, every batch of mithai is slow-cooked using pure cow ghee, hand-picked nuts, and farm-fresh khoya—with zero artificial preservatives. Alongside our sweet counter, our family dining restaurant serves wholesome North Indian delicacies, tandoori platters, and crisp chaats.
+        </p>
+        <div class="grid grid-cols-3 gap-4 pt-3">
+          <div class="bg-[#FFF5E4] p-4 rounded-2xl text-center">
+            <p class="font-serif text-2xl font-bold text-[#6B141A]">100%</p>
+            <p class="text-xs font-semibold text-[#5C3A28]">Pure Veg &amp; Desi Ghee</p>
+          </div>
+          <div class="bg-[#FFF5E4] p-4 rounded-2xl text-center">
+            <p class="font-serif text-2xl font-bold text-[#6B141A]">50+</p>
+            <p class="text-xs font-semibold text-[#5C3A28]">Mithai &amp; Cookie Varieties</p>
+          </div>
+          <div class="bg-[#FFF5E4] p-4 rounded-2xl text-center">
+            <p class="font-serif text-2xl font-bold text-[#6B141A]">Daily</p>
+            <p class="text-xs font-semibold text-[#5C3A28]">Fresh Morning Batches</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location & Contact Card -->
+      <div id="contact" class="bg-white rounded-3xl p-6 sm:p-8 border border-amber-200 shadow-lg space-y-5">
+        <h3 class="font-serif text-2xl font-bold text-[#6B141A]">Visit Us or Book a Table / Bulk Order</h3>
+        <div class="space-y-2 text-sm text-[#4A2511]">
+          <p><strong>📍 Address:</strong> Ground Floor, Shri Goyal Tower, Beside Dulari Sons Fuels, Harmu Road, Ranchi-834002</p>
+          <p><strong>📞 Phone / WhatsApp:</strong> <a href="tel:+919430797575" class="text-[#C4161C] font-bold hover:underline">+91-9430797575</a></p>
+          <p><strong>🕒 Opening Hours:</strong> Daily, 8:00 AM – 10:30 PM</p>
+          <a href="https://maps.google.com/?q=Shri+Goyal+Tower,+Harmu+Road,+Ranchi+834002" target="_blank" rel="noopener"
+            class="inline-block mt-1 text-xs font-bold text-[#6B141A] underline hover:text-[#C4161C]">
+            Get Directions on Google Maps ↗
+          </a>
+        </div>
+
+        <!-- Inquiry Form -->
+        <form onsubmit="submitInquiry(event)" class="space-y-3 pt-3 border-t border-amber-100">
+          <div class="grid grid-cols-2 gap-3">
+            <select id="inquiry-type" class="px-3.5 py-2.5 rounded-xl border border-amber-300 text-sm bg-white">
+              <option value="Table Reservation">Table Reservation</option>
+              <option value="Wedding / Bulk Mithai">Wedding / Bulk Mithai</option>
+            </select>
+            <input type="text" id="inq-name" required placeholder="Your Name" class="px-3.5 py-2.5 rounded-xl border border-amber-300 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <input type="tel" id="inq-phone" required placeholder="Phone Number" class="px-3.5 py-2.5 rounded-xl border border-amber-300 text-sm" />
+            <input type="text" id="inq-details" required placeholder="Guests / Date or Box Qty" class="px-3.5 py-2.5 rounded-xl border border-amber-300 text-sm" />
+          </div>
+          <button type="submit" class="w-full bg-[#6B141A] hover:bg-[#871B22] text-white font-semibold py-3 rounded-xl transition">
+            Send Request via WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#2C1810] text-[#FFF8EC] py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div>
+        <p class="font-serif text-xl font-bold text-[#F29E26]">Samriddhi Sweets &amp; Restaurant</p>
+        <p class="text-xs text-amber-200/80 mt-1">Ground Floor, Shri Goyal Tower, Beside Dulari Sons Fuels, Harmu Road, Ranchi-834002</p>
+      </div>
+      <div class="text-sm text-center md:text-right">
+        <p>Call / WhatsApp: <a href="tel:+919430797575" class="font-bold text-[#F29E26]">+91-9430797575</a></p>
+        <p class="text-xs text-amber-200/70 mt-1">© 2026 Samriddhi Sweets &amp; Restaurant. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Order Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/50"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-[#FFFDF9] shadow-2xl flex flex-col">
+      <div class="p-5 bg-[#6B141A] text-white flex justify-between items-center">
+        <h3 class="font-serif text-xl font-bold">Your Order — Samriddhi</h3>
+        <button onclick="toggleCart()" class="text-white text-xl font-bold px-2">✕</button>
+      </div>
+
+      <!-- Order Mode -->
+      <div class="p-4 bg-[#FFF5E4] border-b border-amber-200 flex gap-2 text-xs font-bold">
+        <button onclick="setOrderMode('Delivery')" id="mode-Delivery" class="mode-btn flex-1 py-2 rounded-lg bg-[#6B141A] text-white">Delivery</button>
+        <button onclick="setOrderMode('Takeaway')" id="mode-Takeaway" class="mode-btn flex-1 py-2 rounded-lg bg-white text-[#6B141A] border border-amber-300">Takeaway</button>
+        <button onclick="setOrderMode('Dine-In')" id="mode-Dine-In" class="mode-btn flex-1 py-2 rounded-lg bg-white text-[#6B141A] border border-amber-300">Dine-In</button>
+      </div>
+
+      <div id="table-input-wrap" class="hidden px-4 pt-3">
+        <input type="text" id="table-number" placeholder="Enter Table Number (e.g., Table 4)" class="w-full px-3 py-2 rounded-lg border border-amber-300 text-sm" />
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <!-- Cart Summary -->
+      <div class="p-5 border-t border-amber-200 bg-[#FFF8EC] space-y-2 text-sm">
+        <div class="flex justify-between"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+        <div class="flex justify-between"><span>GST (5%)</span><span id="cart-gst">₹0</span></div>
+        <div class="flex justify-between"><span>Delivery Fee</span><span id="cart-delivery">₹0</span></div>
+        <div class="flex justify-between font-bold text-base text-[#6B141A] pt-2 border-t border-amber-200">
+          <span>Total Payable</span><span id="cart-total">₹0</span>
+        </div>
+        <button onclick="sendOrderWhatsApp()" class="w-full mt-3 bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl shadow transition">
+          Send Order via WhatsApp (+91-9430797575)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
